@@ -3,8 +3,8 @@
 ## Visione d'insieme
 
 Il progetto è organizzato in quattro livelli, ciascuno con una
-responsabilità netta e separata dalle altre, in modo che ogni livello
-possa evolvere (o essere sostituito) senza costringere a modificare gli
+responsabilità ben definita e separata dalle altre, in modo che ogni livello
+possa essere modificato (o sostituito) senza costringere a modificare gli
 altri:
 
 ```
@@ -18,7 +18,7 @@ domain  (regole di gioco)      persistence  (salvataggio/caricamento)
 ```
 
 `domain` non dipende da nient'altro nel progetto: è "puro" Java, senza
-alcun riferimento a JavaFX o a come i dati vengono salvati. Questo è
+alcun riferimento a JavaFX o al modo in cui i dati vengono salvati. Questo è
 intenzionale (Dependency Inversion Principle) e rende il dominio
 riusabile da un front-end diverso (es. una futura versione web) e
 testabile senza avviare né una finestra né un file system reale.
@@ -77,13 +77,12 @@ di combattimento.
 
 ## Package `gui` — pattern MVC
 
-- **Model**: le classi di `domain` (accedute solo tramite `GameService`).
+- **Model**: le classi di `domain` (solo tramite `GameService`).
 - **View**: i file FXML in `src/main/resources/fxml` (`main-menu.fxml`,
-  `battle.fxml`) — solo struttura grafica, nessuna logica.
+  `battle.fxml`) — struttura grafica, nessuna logica.
 - **Controller**: `MainMenuController`, `BattleController`. Traducono gli
-  eventi dell'utente (click sui bottoni) in chiamate a `GameService`, e
-  aggiornano la View in base allo stato del Model. Non contengono alcuna
-  regola di gioco.
+  eventi generati dall'utente (click sui bottoni) in chiamate a `GameService`, e
+  aggiornano la View in base allo stato del Model. Non contengono regole di gioco.
 - **`RpgApplication`**: il *composition root* — l'unico punto del
   progetto dove si decide quali implementazioni concrete usare
   (`JsonFileGameRepository`, `SimpleEncounterGenerator`,
