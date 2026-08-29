@@ -1,6 +1,6 @@
 # RPG126858
 
-Gioco di ruolo a turni (party vs mostri), sviluppato in Java per il corso di
+Gioco di ruolo a turni (buoni vs cattivi), sviluppato in Java per il corso di
 Metodologie di Programmazione (A.A. 2025/2026), UNICAM.
 
 Il giocatore controlla una squadra di eroi in battaglie a turni contro
